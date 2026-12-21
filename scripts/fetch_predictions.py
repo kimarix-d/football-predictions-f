@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import time
 import shutil
 
-API_KEY = os.environ.get('API_FOOTBALL_KEY')
+API_KEY = os.environ.get('b7843490ddbbcd24743a63d67bb794d9')
 API_URL = "https://v3.football.api-sports.io"
 
 def fetch_api(endpoint, params):
