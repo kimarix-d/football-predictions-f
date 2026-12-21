@@ -5,6 +5,16 @@ from datetime import datetime, timedelta
 import time
 import shutil
 
+# TOP 5 EUROPE + POLAND
+LEAGUES = {
+    39: "Premier League",
+    140: "La Liga",
+    135: "Serie A",
+    78: "Bundesliga",
+    61: "Ligue 1",
+    106: "Ekstraklasa"
+}
+
 API_KEY = os.environ.get('API_FOOTBALL_KEY')
 API_URL = "https://v3.football.api-sports.io"
 
@@ -18,10 +28,44 @@ def fetch_api(endpoint, params):
     return None
 
 def get_fixtures_for_date(date_str):
-    fixtures = fetch_api("fixtures", {"date": date_str})
+    all_fixtures = []
+
+    date_obj = datetime.strptime(date_str, '%Y-%m-%d')
+
+    # European football season starts around July
+    season = date_obj.year if date_obj.month >= 7 else date_obj.year - 1
+
+    for league_id in LEAGUES:
+        fixtures = fetch_api("fixtures", {
+            "date": date_str,
+            "league": league_id,
+            "season": season
+        })
+
+        if fixtures:
+            all_fixtures.extend(fixtures)
+
+        time.sleep(0.15)
+
+    # Remove duplicates
+    unique_fixtures = {
+        f['fixture']['id']: f
+        for f in all_fixtures
+    }
+
+    # Sort matches by kickoff time
+    sorted_fixtures = sorted(
+        unique_fixtures.values(),
+        key=lambda x: x['fixture']['date']
+    )
+
+    return sorted_fixtures
+
+#def get_fixtures_for_date(date_str):
+  #  fixtures = fetch_api("fixtures", {"date": date_str})
     if not fixtures: return []
-    # Limit to 10 fixtures per day to save API limits
-    return fixtures[:10]
+    # Limit to 10 fixtures per day to save #API limits
+  #  return fixtures[:10]
 
 def get_prediction(fixture_id):
     preds = fetch_api("predictions", {"fixture": fixture_id})
