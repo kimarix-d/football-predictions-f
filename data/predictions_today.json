@@ -130,6 +130,58 @@
             "home_goals": null,
             "away_goals": null,
             "correct_1x2": false
+        },
+        {
+            "fixture_id": 1570494,
+            "date": "2026-12-21T20:00:00+00:00",
+            "league": "La Liga",
+            "home_team": "Athletic Club",
+            "home_logo": "https://media.api-sports.io/football/teams/531.png",
+            "away_team": "Real Betis",
+            "away_logo": "https://media.api-sports.io/football/teams/543.png",
+            "prediction_1x2": "Win or draw",
+            "short_tip": "1X",
+            "percent_home": "45%",
+            "percent_draw": "45%",
+            "percent_away": "10%",
+            "prediction_gg": "GG",
+            "prediction_ou": "Over 2.5",
+            "advice": "Double chance : Athletic Club or draw",
+            "odds": {
+                "home": "1.91",
+                "draw": "3.60",
+                "away": "3.50"
+            },
+            "status": "Pending",
+            "home_goals": null,
+            "away_goals": null,
+            "correct_1x2": false
+        },
+        {
+            "fixture_id": 1575576,
+            "date": "2026-12-21T20:45:00+00:00",
+            "league": "Primeira Liga",
+            "home_team": "Famalicao",
+            "home_logo": "https://media.api-sports.io/football/teams/242.png",
+            "away_team": "FC Porto",
+            "away_logo": "https://media.api-sports.io/football/teams/212.png",
+            "prediction_1x2": null,
+            "short_tip": "2",
+            "percent_home": "0%",
+            "percent_draw": "50%",
+            "percent_away": "50%",
+            "prediction_gg": "GG",
+            "prediction_ou": "Over 2.5",
+            "advice": "Winner : FC Porto",
+            "odds": {
+                "home": "8.00",
+                "draw": "4.75",
+                "away": "1.35"
+            },
+            "status": "Pending",
+            "home_goals": null,
+            "away_goals": null,
+            "correct_1x2": false
         }
     ]
 }
