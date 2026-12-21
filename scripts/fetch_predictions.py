@@ -19,13 +19,41 @@ API_KEY = os.environ.get('API_FOOTBALL_KEY')
 API_URL = "https://v3.football.api-sports.io"
 
 def fetch_api(endpoint, params):
-    if not API_KEY: return None
+    if not API_KEY:
+        print("BLAD: Brak API_FOOTBALL_KEY!")
+        return None
+
     headers = {'x-apisports-key': API_KEY}
-    response = requests.get(f"{API_URL}/{endpoint}", headers=headers, params=params)
-    if response.status_code == 200:
+
+    try:
+        response = requests.get(
+            f"{API_URL}/{endpoint}",
+            headers=headers,
+            params=params,
+            timeout=20
+        )
+
         data = response.json()
+
+        if response.status_code != 200:
+            print(f"API ERROR {response.status_code}: {data}")
+            return None
+
+        if data.get('errors'):
+            print(f"API ERRORS {endpoint}: {data['errors']}")
+            return None
+
+        print(
+            f"API OK: {endpoint}, "
+            f"wynikow: {data.get('results', 0)}, "
+            f"parametry: {params}"
+        )
+
         return data.get('response', [])
-    return None
+
+    except Exception as e:
+        print(f"REQUEST ERROR {endpoint}: {e}")
+        return None
 
 def get_fixtures_for_date(date_str):
     all_fixtures = []
@@ -61,11 +89,7 @@ def get_fixtures_for_date(date_str):
 
     return sorted_fixtures
 
-#def get_fixtures_for_date(date_str):
-  #  fixtures = fetch_api("fixtures", {"date": date_str})
-    if not fixtures: return []
-    # Limit to 10 fixtures per day to save #API limits
-  #  return fixtures[:10]
+
 
 def get_prediction(fixture_id):
     preds = fetch_api("predictions", {"fixture": fixture_id})
