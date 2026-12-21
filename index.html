@@ -119,15 +119,29 @@
 <script>
   let player, ready = false;
   const VIDEO_ID = "5Xn9W-HSCCM";
+  const START = 30; // seconds
 
   function onYouTubeIframeAPIReady() {
     player = new YT.Player("yt-player", {
       width: 200, height: 200,
       videoId: VIDEO_ID,
-      playerVars: { loop: 1, playlist: VIDEO_ID },
+      playerVars: { start: START },
       events: {
-        onReady: () => ready = true,
+        onReady: () => {
+          ready = true;
+          player.playVideo(); // may be blocked by the browser
+
+          const begin = e => {
+            if (e.target.id !== "music-toggle") player.playVideo();
+          };
+          document.addEventListener("click", begin, { once: true });
+          document.addEventListener("keydown", begin, { once: true });
+        },
         onStateChange: e => {
+          if (e.data === YT.PlayerState.ENDED) {
+            player.seekTo(START);
+            player.playVideo();
+          }
           document.getElementById("music-toggle").textContent =
             e.data === YT.PlayerState.PLAYING ? "🔊" : "🔇";
         }
