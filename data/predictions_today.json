@@ -1,4 +1,57 @@
 {
     "date": "2026-12-21",
-    "matches": []
+    "matches": [
+        {
+            "fixture_id": 1557521,
+            "date": "2026-12-21T20:00:00+00:00",
+            "league": "Premier League",
+            "home_team": "Chelsea",
+            "home_logo": "https://media.api-sports.io/football/teams/49.png",
+            "away_team": "Aston Villa",
+            "away_logo": "https://media.api-sports.io/football/teams/66.png",
+            "prediction_1x2": "Win or draw",
+            "short_tip": "1X",
+            "percent_home": "35%",
+            "percent_draw": "35%",
+            "percent_away": "30%",
+            "prediction_gg": "GG",
+            "prediction_ou": "Over 2.5",
+            "advice": "Combo Double chance : Chelsea or draw and +1.5 goals",
+            "odds": {
+                "home": "2.00",
+                "draw": "3.60",
+                "away": "3.40"
+            },
+            "status": "Pending",
+            "home_goals": null,
+            "away_goals": null,
+            "correct_1x2": false
+        },
+        {
+            "fixture_id": 1570494,
+            "date": "2026-12-21T20:00:00+00:00",
+            "league": "La Liga",
+            "home_team": "Athletic Club",
+            "home_logo": "https://media.api-sports.io/football/teams/531.png",
+            "away_team": "Real Betis",
+            "away_logo": "https://media.api-sports.io/football/teams/543.png",
+            "prediction_1x2": "Win or draw",
+            "short_tip": "1X",
+            "percent_home": "45%",
+            "percent_draw": "45%",
+            "percent_away": "10%",
+            "prediction_gg": "GG",
+            "prediction_ou": "Over 2.5",
+            "advice": "Double chance : Athletic Club or draw",
+            "odds": {
+                "home": "1.91",
+                "draw": "3.60",
+                "away": "3.50"
+            },
+            "status": "Pending",
+            "home_goals": null,
+            "away_goals": null,
+            "correct_1x2": false
+        }
+    ]
 }
