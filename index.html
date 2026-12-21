@@ -111,11 +111,37 @@
         <api-sports-widget data-type="leagues"></api-sports-widget>
     </div>
 
-    <!-- Background Music -->
-    <audio id="bg-music" loop>
-        <source src="assets/music.mp3" type="audio/mpeg">
-    </audio>
-    <button id="music-toggle" class="music-btn glass-card">🔇</button>
+ <div id="yt-wrap" style="position:fixed; left:10px; bottom:10px; z-index:1000;">
+  <div id="yt-player"></div>
+</div>
+<button id="music-toggle" class="music-btn glass-card">🔇</button>
+
+<script>
+  let player, ready = false;
+  const VIDEO_ID = "5Xn9W-HSCCM";
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player("yt-player", {
+      width: 200, height: 200,
+      videoId: VIDEO_ID,
+      playerVars: { loop: 1, playlist: VIDEO_ID },
+      events: {
+        onReady: () => ready = true,
+        onStateChange: e => {
+          document.getElementById("music-toggle").textContent =
+            e.data === YT.PlayerState.PLAYING ? "🔊" : "🔇";
+        }
+      }
+    });
+  }
+
+  document.getElementById("music-toggle").addEventListener("click", () => {
+    if (!ready) return;
+    player.getPlayerState() === YT.PlayerState.PLAYING
+      ? player.pauseVideo() : player.playVideo();
+  });
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
 
     <script type="module" src="https://widgets.api-sports.io/2.0.0/widgets.js"></script>
     <script src="script.js"></script>
