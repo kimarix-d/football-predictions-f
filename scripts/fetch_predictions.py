@@ -145,8 +145,8 @@ def process_day(date_obj, filename, data_dir):
     
     api_calls = 0
     for f in fixtures:
-        if len(predictions) >= 5: break
-        if api_calls >= 15: break # Stop searching after 15 failed prediction attempts
+        if len(predictions) >= 25: break
+        if api_calls >= 35: break # Stop searching after 15 failed prediction attempts
         
         fix_id = f['fixture']['id']
         print(f"Fetching prediction & odds for {fix_id} on {date_str}...")
