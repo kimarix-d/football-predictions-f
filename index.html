@@ -110,49 +110,57 @@
         <h2 class="section-title text-center">Supported Leagues</h2>
         <api-sports-widget data-type="leagues"></api-sports-widget>
     </div>
-
- <div id="yt-wrap" style="position:fixed; left:10px; bottom:10px; z-index:1000;">
+<div id="yt-wrap" style="position:fixed; left:10px; bottom:10px; z-index:1000;">
   <div id="yt-player"></div>
 </div>
 <button id="music-toggle" class="music-btn glass-card">🔇</button>
 
 <script>
-  let player, ready = false;
+  let player, ready = false, soundOn = false;
   const VIDEO_ID = "5Xn9W-HSCCM";
   const START = 30; // seconds
+  const btn = document.getElementById("music-toggle");
+
+  function soundPlay() {
+    soundOn = true;
+    player.unMute();
+    player.playVideo();
+    btn.textContent = "🔊";
+  }
 
   function onYouTubeIframeAPIReady() {
     player = new YT.Player("yt-player", {
       width: 200, height: 200,
       videoId: VIDEO_ID,
-      playerVars: { start: START },
+      playerVars: { start: START, autoplay: 1, mute: 1, playsinline: 1 },
       events: {
         onReady: () => {
           ready = true;
-          player.playVideo(); // may be blocked by the browser
+          player.playVideo(); // starts muted
 
-          const begin = e => {
-            if (e.target.id !== "music-toggle") player.playVideo();
-          };
-          document.addEventListener("click", begin, { once: true });
-          document.addEventListener("keydown", begin, { once: true });
+          document.addEventListener("click", e => {
+            if (e.target !== btn && !soundOn) soundPlay();
+          });
         },
         onStateChange: e => {
           if (e.data === YT.PlayerState.ENDED) {
             player.seekTo(START);
             player.playVideo();
           }
-          document.getElementById("music-toggle").textContent =
-            e.data === YT.PlayerState.PLAYING ? "🔊" : "🔇";
+          if (e.data === YT.PlayerState.PAUSED) btn.textContent = "🔇";
+          if (e.data === YT.PlayerState.PLAYING && soundOn) btn.textContent = "🔊";
         }
       }
     });
   }
 
-  document.getElementById("music-toggle").addEventListener("click", () => {
+  btn.addEventListener("click", () => {
     if (!ready) return;
-    player.getPlayerState() === YT.PlayerState.PLAYING
-      ? player.pauseVideo() : player.playVideo();
+    if (soundOn && player.getPlayerState() === YT.PlayerState.PLAYING) {
+      player.pauseVideo();
+    } else {
+      soundPlay();
+    }
   });
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
