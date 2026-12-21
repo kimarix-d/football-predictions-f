@@ -5,14 +5,24 @@ from datetime import datetime, timedelta
 import time
 import shutil
 
-# TOP 5 EUROPE + POLAND
+# TOP 15 EUROPE + POLAND
 LEAGUES = {
-    39: "Premier League",
-    140: "La Liga",
-    135: "Serie A",
-    78: "Bundesliga",
-    61: "Ligue 1",
-    106: "Ekstraklasa"
+39: "Premier League",
+140: "La Liga", 
+135: "Serie A",
+78: "Bundesliga",
+61: "Ligue 1",
+88: "Eredivisie",
+94: "Primeira Liga",
+144: "Belgian Pro League",
+203: "Süper Lig",
+179: "Scottish Premiership",
+40: "Championship",
+307: "Saudi Pro League",
+71: "Brazil Série A",
+2: "Champions League",
+3: "Europa League",
+106: "Ekstraklasa"
 }
 
 API_KEY = os.environ.get('API_FOOTBALL_KEY')
