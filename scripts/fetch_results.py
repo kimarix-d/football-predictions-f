@@ -661,7 +661,7 @@ def main():
         return
 
     print("\n====================================")
-    print("     FOOTBALL PREDICTIONS UPDATER")
+    print("TWOJA STARA NA BASENIE")
     print("====================================\n")
 
     while True:
@@ -680,7 +680,7 @@ if not matches:
 
 # Zapisz zakończone mecze do historii
 # nawet jeśli API nie zwróciło nowych aktualizacji.
-update_history(matches)
+#update_history(matches)
 
 mode, seconds = get_schedule(matches)
 
