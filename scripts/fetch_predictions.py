@@ -197,7 +197,7 @@ def process_day(date_obj, filename, data_dir):
             "prediction_ou": "Over 2.5" if home_g + away_g > 2.5 else "Under 2.5",
             "advice": advice,
             "odds": odds_data,
-            "status": "Finished" if is_finished else "Pending" if status_short == 'NS' else "In Play",
+            "status": status_short,
             "home_goals": home_goals if is_finished else None,
             "away_goals": away_goals if is_finished else None,
             "correct_1x2": correct_1x2
