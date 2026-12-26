@@ -674,11 +674,15 @@ def main():
 
         matches = data.get("matches", [])
 
-        if not matches:
-            print("[INFO] Brak meczów do aktualizacji.")
-            break
+if not matches:
+    print("[INFO] Brak meczów do aktualizacji.")
+    break
 
-        mode, seconds = get_schedule(matches)
+# Zapisz zakończone mecze do historii
+# nawet jeśli API nie zwróciło nowych aktualizacji.
+update_history(matches)
+
+mode, seconds = get_schedule(matches)
 
         # Nie ma żadnego meczu do sprawdzania.
         if mode == "done":
