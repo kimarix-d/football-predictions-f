@@ -661,7 +661,7 @@ def main():
         return
 
     print("\n====================================")
-    print("TWOJA STARA NA BASENIE")
+    print("SONDEL KOMANDO")
     print("====================================\n")
 
     while True:
@@ -685,9 +685,9 @@ if not matches:
 mode, seconds = get_schedule(matches)
 
         # Nie ma żadnego meczu do sprawdzania.
-        if mode == "done":
-            print("[DONE] Wszystkie mecze zostały zakończone.")
-            break
+#        if mode == "done":
+#            print("[DONE] Wszystkie mecze #zostały zakończone.")
+#            break
 
         # Czekamy bez zapytań API do planowanego rozpoczęcia.
         if mode == "upcoming":
