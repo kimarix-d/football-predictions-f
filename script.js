@@ -57,13 +57,19 @@ function setupMusicPlayer() {
 
 async function fetchData(dayStr = 'today') {
     const container = document.getElementById('predictions-container');
-    if(container) container.innerHTML = '<div class="prediction-card glass-card skeleton" style="height: 250px;"></div>';
+    if (container) container.innerHTML = '<div class="prediction-card glass-card skeleton" style="height: 250px;"></div>';
 
     try {
         const timestamp = new Date().getTime();
         let predData = null;
-        
-        const predRes = await fetch(`data/predictions_${dayStr}.json?t=${timestamp}`);
+        let histData = null;
+
+        // Pobieramy oba pliki równolegle
+        const [predRes, histRes] = await Promise.all([
+            fetch(`data/predictions_${dayStr}.json?t=${timestamp}`),
+            fetch(`data/history.json?t=${timestamp}`)
+        ]);
+
         if (predRes.ok) {
             predData = await predRes.json();
         } else if (dayStr === 'today') {
@@ -71,22 +77,22 @@ async function fetchData(dayStr = 'today') {
             if (fbRes.ok) predData = await fbRes.json();
         }
 
+        if (histRes.ok) {
+            histData = await histRes.json();
+            renderHistory(histData);
+        }
+
         if (predData && predData.matches) {
             document.getElementById('current-date').textContent = predData.date || dayStr;
-            renderPredictions(predData);
+            renderPredictions(predData, histData);
         } else {
             renderError('predictions-container', `Predictions for ${dayStr} are not available yet.`);
             document.getElementById('botd-container').innerHTML = '';
             document.getElementById('bet-of-the-day').style.display = 'none';
         }
-
-        const histRes = await fetch(`data/history.json?t=${timestamp}`);
-        if (histRes.ok) {
-            const histData = await histRes.json();
-            renderHistory(histData);
-        }
     } catch (error) {
         console.error("Error fetching data:", error);
+        renderError('predictions-container', 'Error loading predictions data.');
     }
 }
 
@@ -110,7 +116,7 @@ function calculateValue(match) {
     return Math.max(valHome, valDraw, valAway);
 }
 
-function renderPredictions(data) {
+function renderPredictions(data, histData) {
     const container = document.getElementById('predictions-container');
     const botdContainer = document.getElementById('botd-container');
     const botdSection = document.getElementById('bet-of-the-day');
@@ -120,7 +126,7 @@ function renderPredictions(data) {
     botdContainer.innerHTML = '';
     
     if (data.date) {
-        dateBadge.textContent = new Date(data.date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        dateBadge.textContent = new Date(`${data.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     if (!data.matches || data.matches.length === 0) {
@@ -128,11 +134,35 @@ function renderPredictions(data) {
         return;
     }
 
-    // Find Bet of the Day (highest value bet, or highest confidence)
+    // Wyciągamy tablicę meczów z history.json (niezależnie czy jest pod kluczem matches, history, czy główną tablicą)
+    const historyList = Array.isArray(histData) 
+        ? histData 
+        : (histData?.matches || histData?.history || []);
+
+    // Łączymy dane po unikalnym `fixture_id` (z zapasem po nazwach drużyn)
+    const enrichedMatches = data.matches.map(match => {
+        const histMatch = historyList.find(h => 
+            (match.fixture_id && h.fixture_id === match.fixture_id) ||
+            (h.home_team === match.home_team && h.away_team === match.away_team && h.date?.startsWith(data.date))
+        );
+
+        if (histMatch) {
+            return {
+                ...match,
+                status: histMatch.status || match.status,
+                home_goals: histMatch.home_goals ?? match.home_goals,
+                away_goals: histMatch.away_goals ?? match.away_goals,
+                correct_1x2: histMatch.correct_1x2 ?? match.correct_1x2
+            };
+        }
+        return match;
+    });
+
+    // Wybór Bet of the Day na zaktualizowanych danych
     let bestMatch = null;
     let bestValue = 0;
     
-    data.matches.forEach(match => {
+    enrichedMatches.forEach(match => {
         const val = calculateValue(match);
         if (val > bestValue) {
             bestValue = val;
@@ -140,11 +170,10 @@ function renderPredictions(data) {
         }
     });
 
-    // If no good value bet, just take highest home/away probability
     if (!bestMatch) {
         let maxProb = 0;
-        data.matches.forEach(match => {
-            const prob = Math.max(parseFloat(match.percent_home)||0, parseFloat(match.percent_away)||0);
+        enrichedMatches.forEach(match => {
+            const prob = Math.max(parseFloat(match.percent_home) || 0, parseFloat(match.percent_away) || 0);
             if (prob > maxProb) { maxProb = prob; bestMatch = match; }
         });
     }
@@ -154,7 +183,7 @@ function renderPredictions(data) {
         botdContainer.appendChild(createMatchCard(bestMatch, true));
     }
 
-    data.matches.forEach(match => {
+    enrichedMatches.forEach(match => {
         if (match !== bestMatch) {
             container.appendChild(createMatchCard(match, false));
         }
