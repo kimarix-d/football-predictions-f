@@ -134,16 +134,27 @@ function renderPredictions(data, histData) {
         return;
     }
 
-    // Wyciągamy tablicę meczów z history.json (niezależnie czy jest pod kluczem matches, history, czy główną tablicą)
-    const historyList = Array.isArray(histData) 
-        ? histData 
-        : (histData?.matches || histData?.history || []);
+    // Automatycznie szukamy dowolnej tablicy obiektów wewnątrz histData
+    let historyList = [];
+    if (Array.isArray(histData)) {
+        historyList = histData;
+    } else if (histData && typeof histData === 'object') {
+        for (const key in histData) {
+            if (Array.isArray(histData[key])) {
+                historyList = histData[key];
+                break;
+            }
+        }
+    }
 
-    // Łączymy dane po unikalnym `fixture_id` (z zapasem po nazwach drużyn)
+    // Diagnostyka w konsoli (F12) - pokaże ile meczów załadowano z history.json
+    console.log('Załadowane mecze z history.json:', historyList.length);
+
     const enrichedMatches = data.matches.map(match => {
         const histMatch = historyList.find(h => 
-            (match.fixture_id && h.fixture_id === match.fixture_id) ||
-            (h.home_team === match.home_team && h.away_team === match.away_team && h.date?.startsWith(data.date))
+            // Porównujemy fixture_id jako tekst (String), żeby zadziałało i dla liczby, i dla stringa
+            (match.fixture_id && h.fixture_id && String(h.fixture_id) === String(match.fixture_id)) ||
+            (h.home_team === match.home_team && h.away_team === match.away_team)
         );
 
         if (histMatch) {
@@ -158,7 +169,6 @@ function renderPredictions(data, histData) {
         return match;
     });
 
-    // Wybór Bet of the Day na zaktualizowanych danych
     let bestMatch = null;
     let bestValue = 0;
     
