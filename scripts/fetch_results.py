@@ -1,3 +1,4 @@
+
 import os
 import json
 import requests
@@ -196,4 +197,90 @@ def main():
     # Ensure new counters exist (backward compatibility)
     for key in [
         'total_1x2', 'correct_1x2',
-     
+        'total_gg', 'correct_gg',
+        'total_ou', 'correct_ou'
+    ]:
+        history.setdefault(key, 0)
+
+    history.setdefault('history_log', [])
+
+    # INDEX EXISTING MATCHES
+    existing_matches = {
+        m.get('fixture_id'): i
+        for i, m in enumerate(history['history_log'])
+    }
+
+    # UPDATE HISTORY
+    for match in updated_matches:
+
+        if match.get('status') != 'Finished':
+            continue
+
+        fixture_id = match.get('fixture_id')
+
+        if fixture_id in existing_matches:
+
+            # Update existing record without counting it twice
+            index = existing_matches[fixture_id]
+            history['history_log'][index] = match
+            continue
+
+        # NEW FINISHED MATCH
+        history['history_log'].append(match)
+
+        # 1X2
+        if match.get('correct_1x2') is not None:
+            history['total_1x2'] += 1
+
+            if match['correct_1x2']:
+                history['correct_1x2'] += 1
+
+        # GG / NG
+        if match.get('correct_gg') is not None:
+            history['total_gg'] += 1
+
+            if match['correct_gg']:
+                history['correct_gg'] += 1
+
+        # OVER / UNDER 2.5
+        if match.get('correct_ou') is not None:
+            history['total_ou'] += 1
+
+            if match['correct_ou']:
+                history['correct_ou'] += 1
+
+    # KEEP LAST 100 MATCHES IN LOG
+    history['history_log'] = history['history_log'][-100:]
+
+    # SAVE HISTORY
+    with open(history_file, 'w') as f:
+        json.dump(history, f, indent=4, ensure_ascii=False)
+
+    # PRINT STATISTICS
+    print("\n========== STATISTICS ==========")
+
+    for name, total_key, correct_key in [
+        ("1X2", "total_1x2", "correct_1x2"),
+        ("GG/NG", "total_gg", "correct_gg"),
+        ("OVER/UNDER 2.5", "total_ou", "correct_ou")
+    ]:
+
+        total = history[total_key]
+        correct = history[correct_key]
+
+        accuracy = (
+            round(correct / total * 100, 2)
+            if total > 0 else 0
+        )
+
+        print(
+            f"{name}: {correct}/{total} "
+            f"({accuracy}%)"
+        )
+
+    print("================================")
+    print("Predictions and history saved successfully.")
+
+
+if __name__ == "__main__":
+    main()
