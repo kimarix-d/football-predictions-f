@@ -1,33 +1,7 @@
 {
-    "total_1x2": 368,
-    "correct_1x2": 257,
+    "total_1x2": 369,
+    "correct_1x2": 258,
     "history_log": [
-        {
-            "fixture_id": 1586102,
-            "date": "2026-08-17T00:00:00+00:00",
-            "league": "Primera Division",
-            "home_team": "UNAN Managua",
-            "home_logo": "https://media.api-sports.io/football/teams/4647.png",
-            "away_team": "Jalapa",
-            "away_logo": "https://media.api-sports.io/football/teams/10160.png",
-            "prediction_1x2": null,
-            "short_tip": "1X",
-            "percent_home": "45%",
-            "percent_draw": "45%",
-            "percent_away": "10%",
-            "prediction_gg": "GG",
-            "prediction_ou": "Over 2.5",
-            "advice": "Winner : UNAN Managua",
-            "odds": {
-                "home": "2.20",
-                "draw": "3.30",
-                "away": "2.95"
-            },
-            "status": "Finished",
-            "home_goals": 2,
-            "away_goals": 1,
-            "correct_1x2": true
-        },
         {
             "fixture_id": 1600568,
             "date": "2026-08-17T00:00:00+00:00",
@@ -2806,10 +2780,41 @@
             "correct_gg": false,
             "actual_ou": "Over 2.5",
             "correct_ou": true
+        },
+        {
+            "fixture_id": 1575581,
+            "date": "2026-12-29T20:45:00+00:00",
+            "league": "Primeira Liga",
+            "home_team": "Benfica",
+            "home_logo": "https://media.api-sports.io/football/teams/211.png",
+            "away_team": "Sporting CP",
+            "away_logo": "https://media.api-sports.io/football/teams/228.png",
+            "prediction_1x2": "Win or draw",
+            "short_tip": "1X",
+            "percent_home": "45%",
+            "percent_draw": "45%",
+            "percent_away": "10%",
+            "prediction_gg": "GG",
+            "prediction_ou": "Over 2.5",
+            "advice": "Double chance : Benfica or draw",
+            "odds": {
+                "home": "1.62",
+                "draw": "3.90",
+                "away": "4.80"
+            },
+            "status": "Finished",
+            "home_goals": 3,
+            "away_goals": 1,
+            "correct_1x2": true,
+            "actual_1x2": "1",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         }
     ],
-    "total_gg": 53,
-    "correct_gg": 26,
-    "total_ou": 53,
-    "correct_ou": 25
+    "total_gg": 54,
+    "correct_gg": 27,
+    "total_ou": 54,
+    "correct_ou": 26
 }

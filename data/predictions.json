@@ -518,10 +518,15 @@
                 "draw": "3.90",
                 "away": "4.80"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 3,
+            "away_goals": 1,
+            "correct_1x2": true,
+            "actual_1x2": "1",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         }
     ]
 }
