@@ -22,10 +22,15 @@
                 "draw": "4.00",
                 "away": "5.00"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 0,
+            "correct_1x2": true,
+            "actual_1x2": "1",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         },
         {
             "fixture_id": 1557545,
@@ -48,10 +53,15 @@
                 "draw": "3.40",
                 "away": "3.40"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 2,
+            "correct_1x2": true,
+            "actual_1x2": "X",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1557541,
@@ -74,10 +84,15 @@
                 "draw": "4.00",
                 "away": "1.50"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 2,
+            "correct_1x2": true,
+            "actual_1x2": "2",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1557539,
@@ -100,10 +115,15 @@
                 "draw": "3.50",
                 "away": "1.95"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 0,
+            "away_goals": 2,
+            "correct_1x2": false,
+            "actual_1x2": "2",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         },
         {
             "fixture_id": 1557538,
@@ -126,10 +146,15 @@
                 "draw": "3.90",
                 "away": "1.73"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 3,
+            "correct_1x2": true,
+            "actual_1x2": "2",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1556750,
@@ -152,10 +177,15 @@
                 "draw": "3.80",
                 "away": "4.20"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 0,
+            "correct_1x2": false,
+            "actual_1x2": "1",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         },
         {
             "fixture_id": 1556751,
@@ -178,10 +208,15 @@
                 "draw": "3.40",
                 "away": "3.00"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 1,
+            "correct_1x2": false,
+            "actual_1x2": "1",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1556748,
@@ -204,10 +239,15 @@
                 "draw": "3.40",
                 "away": "3.00"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 1,
+            "correct_1x2": true,
+            "actual_1x2": "X",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         },
         {
             "fixture_id": 1556752,
@@ -230,10 +270,15 @@
                 "draw": "8.00",
                 "away": "17.00"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 3,
+            "away_goals": 0,
+            "correct_1x2": true,
+            "actual_1x2": "1",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1556753,
@@ -256,10 +301,15 @@
                 "draw": "4.20",
                 "away": "1.57"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 0,
+            "away_goals": 0,
+            "correct_1x2": true,
+            "actual_1x2": "X",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         },
         {
             "fixture_id": 1556749,
@@ -282,10 +332,15 @@
                 "draw": "4.40",
                 "away": "1.50"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 2,
+            "correct_1x2": true,
+            "actual_1x2": "2",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1557543,
@@ -308,10 +363,15 @@
                 "draw": "3.90",
                 "away": "1.67"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 0,
+            "away_goals": 4,
+            "correct_1x2": true,
+            "actual_1x2": "2",
+            "actual_gg": "NG",
+            "correct_gg": false,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1557537,
@@ -334,10 +394,15 @@
                 "draw": "3.75",
                 "away": "2.50"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 5,
+            "correct_1x2": false,
+            "actual_1x2": "2",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1575583,
@@ -360,10 +425,15 @@
                 "draw": "3.25",
                 "away": "2.62"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 1,
+            "correct_1x2": true,
+            "actual_1x2": "X",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Under 2.5",
+            "correct_ou": false
         }
     ]
 }
