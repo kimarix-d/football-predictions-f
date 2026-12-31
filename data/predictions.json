@@ -22,10 +22,15 @@
                 "draw": "3.50",
                 "away": "3.25"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 1,
+            "correct_1x2": false,
+            "actual_1x2": "1",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1603121,
@@ -48,10 +53,15 @@
                 "draw": "3.30",
                 "away": "3.10"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 1,
+            "away_goals": 3,
+            "correct_1x2": false,
+            "actual_1x2": "2",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         },
         {
             "fixture_id": 1603120,
@@ -74,10 +84,15 @@
                 "draw": "4.00",
                 "away": "5.00"
             },
-            "status": "Pending",
-            "home_goals": null,
-            "away_goals": null,
-            "correct_1x2": false
+            "status": "Finished",
+            "home_goals": 2,
+            "away_goals": 2,
+            "correct_1x2": true,
+            "actual_1x2": "X",
+            "actual_gg": "GG",
+            "correct_gg": true,
+            "actual_ou": "Over 2.5",
+            "correct_ou": true
         }
     ]
 }
